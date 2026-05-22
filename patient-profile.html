@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بروفايل المريض — خطوة وشفاء</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏥</div>
+        <span>خطوة وشفاء</span>
+      </a>
+      <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="request.html">اطلب معالجاً</a></li>
+        <li><a href="register.html">سجّل كمعالج</a></li>
+        <li><a href="support.html">الدعم الفني</a></li>
+        <li><a href="admin-login.html">لوحة الإدارة</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Profile Header -->
+  <section class="profile-header">
+    <div class="container">
+      <div class="profile-avatar-large">👤</div>
+      <h1 id="p-name">---</h1>
+      <p>مريض مسجل في المنصة</p>
+    </div>
+  </section>
+
+  <!-- Profile Grid -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="profile-grid">
+
+        <!-- Sidebar -->
+        <aside class="profile-sidebar">
+          <ul class="profile-menu">
+            <li><a href="#info" class="active" onclick="switchTab(this, 'tab-info')"><span class="icon">👤</span> معلوماتي</a></li>
+            <li><a href="#appointments" onclick="switchTab(this, 'tab-appointments')"><span class="icon">📅</span> مواعيدي</a></li>
+            <li><a href="#plan" onclick="switchTab(this, 'tab-plan')"><span class="icon">📋</span> خطتي العلاجية</a></li>
+            <li><a href="request.html"><span class="icon">🆕</span> طلب جلسة جديدة</a></li>
+            <li><a href="support.html"><span class="icon">💬</span> الدعم الفني</a></li>
+            <li><a href="index.html"><span class="icon">🚪</span> تسجيل الخروج</a></li>
+          </ul>
+        </aside>
+
+        <!-- Content -->
+        <div class="profile-content">
+
+          <!-- Tab: Info -->
+          <div id="tab-info" class="tab-content">
+            <h2 style="margin-bottom:25px;color:var(--primary-dark);">معلوماتي الشخصية</h2>
+            <div class="info-row"><span class="info-label">الاسم الكامل</span><span class="info-value" id="p-name-info">---</span></div>
+            <div class="info-row"><span class="info-label">رقم الهاتف</span><span class="info-value" id="p-phone">---</span></div>
+            <div class="info-row"><span class="info-label">المحافظة</span><span class="info-value" id="p-province">---</span></div>
+            <div class="info-row"><span class="info-label">المنطقة</span><span class="info-value" id="p-area">---</span></div>
+            <div class="info-row"><span class="info-label">العمر</span><span class="info-value" id="p-age">---</span></div>
+            <div class="info-row"><span class="info-label">الجنس</span><span class="info-value" id="p-gender">---</span></div>
+            <div class="info-row"><span class="info-label">الحالة الطبية</span><span class="info-value" id="p-case">---</span></div>
+            <div class="info-row"><span class="info-label">التخصص المتابع</span><span class="info-value" id="p-specialty">---</span></div>
+            <div class="info-row"><span class="info-label">تاريخ التسجيل</span><span class="info-value" id="p-registeredDate">---</span></div>
+
+            <div style="margin-top:30px;">
+              <h3 style="margin-bottom:15px;">تقدم العلاج</h3>
+              <div class="progress-bar"><div class="progress-fill" id="p-progress-bar" style="width:0%"></div></div>
+              <p style="text-align:left;color:var(--primary);font-weight:700;" id="p-progress">0%</p>
+            </div>
+          </div>
+
+          <!-- Tab: Appointments -->
+          <div id="tab-appointments" class="tab-content" style="display:none;">
+            <h2 style="margin-bottom:25px;color:var(--primary-dark);">مواعيدي القادمة</h2>
+            <table class="appointments-table" id="patient-appointments">
+              <thead>
+                <tr><th>التاريخ</th><th>الوقت</th><th>المعالج</th><th>نوع الجلسة</th><th>الحالة</th><th></th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div style="margin-top:25px;text-align:center;">
+              <a href="request.html" class="btn btn-primary">📅 حجز موعد جديد</a>
+            </div>
+          </div>
+
+          <!-- Tab: Treatment Plan -->
+          <div id="tab-plan" class="tab-content" style="display:none;">
+            <h2 style="margin-bottom:25px;color:var(--primary-dark);">خطتي العلاجية</h2>
+            <div class="treatment-plan">
+              <div class="plan-header">
+                <h2>📋 خطة علاجية مخصصة</h2>
+                <p>معدة خصيصاً لحالتك من قبل فريقنا الطبي</p>
+              </div>
+
+              <div class="plan-section">
+                <h3><span class="num">1</span> التشخيص</h3>
+                <p id="plan-diagnosis" style="color:var(--text-light);">---</p>
+              </div>
+
+              <div class="plan-section">
+                <h3><span class="num">2</span> مدة الخطة</h3>
+                <p id="plan-duration" style="color:var(--text-light);">---</p>
+                <div style="margin-top:15px;">
+                  <span style="color:var(--text-light);">التقدم: <strong id="plan-progress-text" style="color:var(--primary);">0%</strong></span>
+                  <div class="progress-bar"><div class="progress-fill" id="plan-progress-bar" style="width:0%"></div></div>
+                </div>
+              </div>
+
+              <div class="plan-section">
+                <h3><span class="num">3</span> التمارين اليومية</h3>
+                <div id="plan-exercises"></div>
+              </div>
+
+              <div class="tips-box">
+                <h4>💡 نصائح مهمة</h4>
+                <p id="plan-notes">---</p>
+              </div>
+
+              <div class="warning-box">
+                <h4>⚠️ تحذيرات</h4>
+                <ul>
+                  <li>لا توقف التمارين بدون استشارة المعالج</li>
+                  <li>إذا شعرت بألم حاد، توقف فوراً واتصل بالدعم</li>
+                  <li>التزم بالمواعيد المحددة للحصول على أفضل نتيجة</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 خطوة وشفاء — جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function switchTab(link, tabId) {
+      document.querySelectorAll('.profile-menu a').forEach(a => a.classList.remove('active'));
+      link.classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+    }
+  </script>
+</body>
+</html>

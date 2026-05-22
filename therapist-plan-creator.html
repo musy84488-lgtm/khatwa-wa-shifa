@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء خطة علاجية — خطوة وشفاء</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+  <style>
+    .plan-builder { max-width: 900px; margin: 0 auto; }
+    .condition-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+    .condition-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--bg);
+    }
+    .condition-card:hover, .condition-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .condition-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .condition-card h4 { margin-bottom: 5px; }
+    .condition-card p { font-size: 0.85rem; color: var(--text-light); }
+    .template-exercises {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .template-exercise {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .template-exercise:hover { border-color: var(--primary); background: var(--primary-light); }
+    .template-exercise.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      border-width: 3px;
+    }
+    .exercise-builder {
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      padding: 25px;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+    }
+    .svg-preview {
+      width: 150px; height: 150px;
+      background: white;
+      border-radius: var(--radius);
+      margin: 15px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏥</div>
+        <span>خطوة وشفاء</span>
+      </a>
+      <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="therapist-profile.html">بروفايلي</a></li>
+        <li><a href="therapist-plan-creator.html">إنشاء خطة</a></li>
+        <li><a href="support.html">الدعم الفني</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="hero" style="padding: 40px 0 30px;">
+    <div class="container">
+      <h1>✏️ إنشاء خطة علاجية</h1>
+      <p>اختر الحالة المرضية وقم ببناء خطة علاجية متكاملة مع رسومات توضيحية</p>
+    </div>
+  </section>
+
+  <!-- Plan Builder -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="plan-builder">
+
+        <!-- Step 1: Select Patient -->
+        <div class="plan-section">
+          <h3><span class="num">1</span> اختيار المريض</h3>
+          <div class="form-group">
+            <label>المريض <span class="required">*</span></label>
+            <select id="plan-patient" onchange="loadPatientHistory()">
+              <option value="">اختر المريض</option>
+              <option value="أحمد محمد">أحمد محمد — انزلاق غضروفي</option>
+              <option value="فاطمة علي">فاطمة علي — شلل أطفال</option>
+              <option value="محمود حسن">محمود حسن — كسر ساق</option>
+              <option value="جديد">➕ مريض جديد</option>
+            </select>
+          </div>
+          <div id="patient-history" style="display:none;margin-top:15px;padding:15px;background:var(--bg-alt);border-radius:var(--radius);"></div>
+        </div>
+
+        <!-- Step 2: Select Condition -->
+        <div class="plan-section">
+          <h3><span class="num">2</span> نوع الحالة المرضية</h3>
+          <div class="condition-selector">
+            <div class="condition-card" onclick="selectCondition(this, 'disc')">
+              <div class="icon">🦴</div>
+              <h4>انزلاق غضروفي</h4>
+              <p>آلام الظهر والعمود الفقري</p>
+            </div>
+            <div class="condition-card" onclick="selectCondition(this, 'paralysis')">
+              <div class="icon">🧠</div>
+              <h4>شلل / أعصاب</h4>
+              <p>شلل الأطفال والسكتات</p>
+            </div>
+            <div class="condition-card" onclick="selectCondition(this, 'fracture')">
+              <div class="icon">🦵</div>
+              <h4>كسر / جراحة</h4>
+              <p>تأهيل ما بعد الكسور</p>
+            </div>
+            <div class="condition-card" onclick="selectCondition(this, 'sports')">
+              <div class="icon">⚽</div>
+              <h4>إصابة رياضية</h4>
+              <p>إعادة التأهيل الرياضي</p>
+            </div>
+            <div class="condition-card" onclick="selectCondition(this, 'rheumatism')">
+              <div class="icon">🦴</div>
+              <h4>روماتيزم</h4>
+              <p>التهاب المفاصل</p>
+            </div>
+            <div class="condition-card" onclick="selectCondition(this, 'pediatric')">
+              <div class="icon">👶</div>
+              <h4>تأهيل أطفال</h4>
+              <p>تأخر النمو الحركي</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Exercise Templates -->
+        <div class="plan-section">
+          <h3><span class="num">3</span> اختيار التمارين</h3>
+          <p style="color:var(--text-light);margin-bottom:15px;">اختر التمارين المناسبة من القوالب الجاهزة:</p>
+          <div class="template-exercises" id="exercise-templates"></div>
+
+          <div class="exercise-builder" id="custom-exercise" style="display:none;">
+            <h4>➕ تمرين مخصص</h4>
+            <div class="form-group">
+              <label>اسم التمرين</label>
+              <input type="text" id="custom-name" placeholder="مثال: تمديد الرقبة">
+            </div>
+            <div class="form-group">
+              <label>الوصف باللهجة العامية</label>
+              <textarea id="custom-desc" placeholder="اشرح التمرين بلغة بسيطة..."></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;">
+              <div class="form-group"><label>التكرار</label><input type="text" id="custom-reps" placeholder="10 مرات"></div>
+              <div class="form-group"><label>المجموعات</label><input type="text" id="custom-sets" placeholder="3 مجموعات"></div>
+              <div class="form-group"><label>اليومية</label><input type="text" id="custom-daily" placeholder="3 مرات"></div>
+            </div>
+            <div class="svg-preview" id="custom-svg-preview">
+              <svg viewBox="0 0 100 100" width="90" height="90">
+                <circle cx="50" cy="50" r="30" fill="none" stroke="#0d9488" stroke-width="3" stroke-dasharray="5,5"/>
+                <circle cx="50" cy="50" r="15" fill="#0d9488" opacity="0.3"/>
+                <text x="50" y="85" text-anchor="middle" font-size="10" fill="#6b7280">تمرين</text>
+              </svg>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="addCustomExercise()">إضافة التمرين</button>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('custom-exercise').style.display='block'" style="margin-top:15px;">➕ إضافة تمرين مخصص</button>
+        </div>
+
+        <!-- Step 4: Plan Settings -->
+        <div class="plan-section">
+          <h3><span class="num">4</span> إعدادات الخطة</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div class="form-group">
+              <label>مدة الخطة</label>
+              <select id="plan-duration-select">
+                <option value="1 أسبوع">أسبوع واحد</option>
+                <option value="2 أسابيع" selected>أسبوعين</option>
+                <option value="4 أسابيع">4 أسابيع</option>
+                <option value="6 أسابيع">6 أسابيع</option>
+                <option value="3 أشهر">3 أشهر</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>عدد الجلسات أسبوعياً</label>
+              <select id="plan-sessions">
+                <option value="1">1 جلسة</option>
+                <option value="2" selected>2 جلسة</option>
+                <option value="3">3 جلسات</option>
+                <option value="5">5 جلسات</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ملاحظات للمريض (باللهجة العامية)</label>
+            <textarea id="plan-notes-therapist" placeholder="اكتب نصائح بسيطة للمريض..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>تحذيرات مهمة</label>
+            <textarea id="plan-warnings" placeholder="اشياء لازم المريض يتجنبها..."></textarea>
+          </div>
+        </div>
+
+        <!-- Step 5: Preview -->
+        <div class="plan-section">
+          <h3><span class="num">5</span> معاينة الخطة</h3>
+          <div id="plan-preview"></div>
+        </div>
+
+        <!-- Submit -->
+        <div style="text-align:center;margin-top:30px;">
+          <button type="button" class="btn btn-primary" style="font-size:1.1rem;padding:14px 40px;" onclick="savePlan()">💾 حفظ الخطة وإرسالها للمريض</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 خطوة وشفاء — جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    let selectedCondition = null;
+    let selectedExercises = [];
+
+    const exerciseTemplates = {
+      disc: [
+        { name: "تمديد الظهر", desc: "استلقِ على بطنك وارفع جذعك للأعلى ببطء. خلّي ظهرك مستقيم.", reps: "10 مرات", sets: "3 مجموعات", daily: "3 مرات", visual: "back-extension" },
+        { name: "تقوية عضلات البطن", desc: "استلقِ على ظهرك واثنِ ركبتك. شدّ عضلات بطنك وارفع جذعك شوي.", reps: "15 مرة", sets: "3 مجموعات", daily: "2 مرة", visual: "core-strength" },
+        { name: "تمارين القطنية", desc: "استلقِ على ظهرك مع ثني ركبتك. حرّك ركبتك يمين وشمال ببطء.", reps: "20 مرة", sets: "2 مجموعات", daily: "3 مرات", visual: "lumbar-rotation" },
+        { name: "تمديد الفخذين", desc: "قف واثنِ ركبة واحدة لورا وامسكها بإيدك. خلّي ظهرك مستقيم.", reps: "30 ثانية", sets: "3 مجموعات", daily: "2 مرة", visual: "back-extension" }
+      ],
+      paralysis: [
+        { name: "تمرين المشي المساعد", desc: "امشِ بمساعدة المعالج أو المشاية. خذ خطوات صغيرة وبطيئة.", reps: "10 خطوات", sets: "5 مجموعات", daily: "3 مرات", visual: "core-strength" },
+        { name: "تقوية اليدين", desc: "امسك كرة مطاطية واضغطها بقوة. كرر الحركة ببطء.", reps: "15 مرة", sets: "3 مجموعات", daily: "3 مرات", visual: "lumbar-rotation" },
+        { name: "توازن الجلوس", desc: "اجلس على كرسي بدون مسند ظهر وحاول تمسك توازنك لمدة دقيقة.", reps: "1 دقيقة", sets: "5 مجموعات", daily: "3 مرات", visual: "back-extension" }
+      ],
+      fracture: [
+        { name: "ثني الركبة", desc: "استلقِ واثنِ ركبتك ببطء لحد ما تحس بشد خفيف. لا تفرض.", reps: "10 مرات", sets: "3 مجموعات", daily: "3 مرات", visual: "lumbar-rotation" },
+        { name: "رفع الساق المستقيم", desc: "استلقِ وارفع ساقك المكسورة شوي بدون ما تثني الركبة.", reps: "10 مرات", sets: "3 مجموعات", daily: "3 مرات", visual: "core-strength" },
+        { name: "تمارين الكاحل", desc: "حرّك كاحلك لفوق وتحت ببطء. ساعد الدورة الدموية.", reps: "20 مرة", sets: "3 مجموعات", daily: "كل ساعة", visual: "back-extension" }
+      ],
+      sports: [
+        { name: "تمديد العضلة الضامة", desc: "قف وافرد رجلك لورا مع ثني الركبة الأمامية. احس بالشد.", reps: "30 ثانية", sets: "3 مجموعات", daily: "3 مرات", visual: "back-extension" },
+        { name: "تقوية الفخذين", desc: "قف على رجل واحدة لمدة 30 ثانية. غيّر الرجل.", reps: "30 ثانية", sets: "3 مجموعات", daily: "3 مرات", visual: "core-strength" },
+        { name: "القفز الخفيف", desc: "قفزات خفيفة على مكانك. بلّش ببطء وزيد تدريجياً.", reps: "20 قفزة", sets: "3 مجموعات", daily: "2 مرة", visual: "lumbar-rotation" }
+      ],
+      rheumatism: [
+        { name: "تدوير المفاصل", desc: "حرّك كل مفصل بشكل دائري ببطء. بلّش من الأصابع لحد الكتف.", reps: "10 مرات", sets: "2 مجموعات", daily: "3 مرات", visual: "lumbar-rotation" },
+        { name: "تمديد الأصابع", desc: "افتح وافتح أصابعك بقوة. كرر الحركة ببطء.", reps: "15 مرة", sets: "3 مجموعات", daily: "3 مرات", visual: "back-extension" },
+        { name: "المشي في الماء", desc: "امشِ في ماء دافئ لحد ركبتك. الماء بخفف الضغط على المفاصل.", reps: "10 دقائق", sets: "1", daily: "يومياً", visual: "core-strength" }
+      ],
+      pediatric: [
+        { name: "تشجيع الزحف", desc: "حط لعبة قدام الطفل وشجعه يزحف لياخدها. كرر اللعبة.", reps: "5 دقائق", sets: "3 مجموعات", daily: "3 مرات", visual: "back-extension" },
+        { name: "تمارين الجلوس", desc: "ساعد الطفل يجلس لوحده. خلّي ظهره مستقيم.", reps: "2 دقائق", sets: "5 مجموعات", daily: "3 مرات", visual: "core-strength" },
+        { name: "تقوية الرقبة", desc: "اثنِ رقبة الطفل بلطف يمين وشمال. الحركة لازم تكون ناعمة.", reps: "5 مرات", sets: "3 مجموعات", daily: "3 مرات", visual: "lumbar-rotation" }
+      ]
+    };
+
+    function selectCondition(el, condition) {
+      document.querySelectorAll('.condition-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedCondition = condition;
+      renderExerciseTemplates();
+    }
+
+    function renderExerciseTemplates() {
+      const container = document.getElementById('exercise-templates');
+      if (!selectedCondition) {
+        container.innerHTML = '<p style="color:var(--text-light);text-align:center;">اختر نوع الحالة أولاً</p>';
+        return;
+      }
+      const exercises = exerciseTemplates[selectedCondition] || [];
+      container.innerHTML = exercises.map((ex, i) => `
+        <div class="template-exercise" onclick="toggleExercise(this, ${i})" data-index="${i}">
+          <div style="display:flex;align-items:center;gap:15px;">
+            <div style="width:60px;height:60px;background:white;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);">${getExerciseSVG(ex.visual)}</div>
+            <div>
+              <h4 style="margin-bottom:5px;">${ex.name}</h4>
+              <p style="font-size:0.85rem;color:var(--text-light);">${ex.desc.substring(0, 50)}...</p>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                <span style="background:var(--primary-light);color:var(--primary-dark);padding:2px 8px;border-radius:10px;font-size:0.75rem;">${ex.reps}</span>
+                <span style="background:var(--primary-light);color:var(--primary-dark);padding:2px 8px;border-radius:10px;font-size:0.75rem;">${ex.sets}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleExercise(el, index) {
+      el.classList.toggle('selected');
+      const ex = exerciseTemplates[selectedCondition][index];
+      const idx = selectedExercises.findIndex(e => e.name === ex.name);
+      if (idx > -1) { selectedExercises.splice(idx, 1); }
+      else { selectedExercises.push(ex); }
+      updatePreview();
+    }
+
+    function addCustomExercise() {
+      const ex = {
+        name: document.getElementById('custom-name').value,
+        desc: document.getElementById('custom-desc').value,
+        reps: document.getElementById('custom-reps').value,
+        sets: document.getElementById('custom-sets').value,
+        daily: document.getElementById('custom-daily').value,
+        visual: 'back-extension'
+      };
+      if (!ex.name) { showToast('أدخل اسم التمرين', 'error'); return; }
+      selectedExercises.push(ex);
+      updatePreview();
+      document.getElementById('custom-exercise').style.display = 'none';
+      showToast('تم إضافة التمرين المخصص', 'success');
+    }
+
+    function updatePreview() {
+      const container = document.getElementById('plan-preview');
+      if (selectedExercises.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-light);text-align:center;">لم تختر أي تمارين بعد</p>';
+        return;
+      }
+      container.innerHTML = selectedExercises.map((ex, i) => `
+        <div class="exercise-card">
+          <div class="exercise-visual">${getExerciseSVG(ex.visual)}</div>
+          <div class="exercise-info">
+            <h4>${i+1}. ${ex.name}</h4>
+            <p>${ex.desc}</p>
+            <div class="exercise-meta">
+              <span class="meta-tag">🔁 ${ex.reps}</span>
+              <span class="meta-tag">📊 ${ex.sets}</span>
+              <span class="meta-tag">📅 ${ex.daily}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadPatientHistory() {
+      const patient = document.getElementById('plan-patient').value;
+      const historyDiv = document.getElementById('patient-history');
+      if (!patient || patient === 'جديد') { historyDiv.style.display = 'none'; return; }
+      historyDiv.style.display = 'block';
+      historyDiv.innerHTML = `<h4 style="color:var(--primary-dark);margin-bottom:10px;">📋 سجل المريض: ${patient}</h4><p><strong>آخر زيارة:</strong> 2026-05-15</p><p><strong>عدد الجلسات:</strong> 5 جلسات</p><p><strong>التقييم:</strong> تحسن ملحوظ 60%</p>`;
+    }
+
+    function savePlan() {
+      if (selectedExercises.length === 0) { showToast('اختر تمارين أولاً', 'error'); return; }
+      const patient = document.getElementById('plan-patient').value;
+      if (!patient) { showToast('اختر المريض أولاً', 'error'); return; }
+      const plan = {
+        patient: patient,
+        condition: selectedCondition,
+        exercises: selectedExercises,
+        duration: document.getElementById('plan-duration-select').value,
+        sessions: document.getElementById('plan-sessions').value,
+        notes: document.getElementById('plan-notes-therapist').value,
+        warnings: document.getElementById('plan-warnings').value,
+        createdAt: new Date().toISOString()
+      };
+      const plans = loadData('treatmentPlans', []);
+      plans.push(plan);
+      saveData('treatmentPlans', plans);
+      showToast('✅ تم حفظ الخطة وإرسالها للمريض بنجاح!', 'success');
+      setTimeout(() => { window.location.href = 'therapist-profile.html'; }, 2000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderExerciseTemplates();
+      updatePreview();
+    });
+  </script>
+</body>
+</html>

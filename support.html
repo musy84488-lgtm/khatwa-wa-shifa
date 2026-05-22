@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدعم الفني — خطوة وشفاء</title>
+  <meta name="description" content="تواصل مع فريق الدعم الفني لمنصة خطوة وشفاء">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏥</div>
+        <span>خطوة وشفاء</span>
+      </a>
+      <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="request.html">اطلب معالجاً</a></li>
+        <li><a href="register.html">سجّل كمعالج</a></li>
+        <li><a href="support.html">الدعم الفني</a></li>
+        <li><a href="admin-login.html">لوحة الإدارة</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="hero" style="padding: 50px 0 40px;">
+    <div class="container">
+      <h1>الدعم الفني</h1>
+      <p>نحن هنا لمساعدتك على مدار الساعة</p>
+    </div>
+  </section>
+
+  <!-- Founder Card -->
+  <section class="section">
+    <div class="container">
+      <div class="support-card">
+        <div class="support-avatar">👨‍⚕️</div>
+        <h3>المعالج الفيزيائي محمد الحسين</h3>
+        <p class="role">مؤسس المنصة ومديرها</p>
+        <p>خبير في العلاج الطبيعي والتأهيل، مؤسس منصة خطوة وشفاء لتقديم أفضل خدمات العلاج الطبيعي المنزلي في سوريا.</p>
+
+        <a href="https://wa.me/963938626949" target="_blank" class="btn btn-whatsapp" style="font-size:1.1rem;margin-bottom:30px;">
+          📱 0938 626 949 — واتساب
+        </a>
+
+        <div class="hours-grid">
+          <div class="hour-block">
+            <h4>📅 السبت – الخميس</h4>
+            <p>٩ صباحاً – ١٠ مساءً</p>
+          </div>
+          <div class="hour-block">
+            <h4>🕌 الجمعة</h4>
+            <p>٤ عصراً – ١٠ مساءً</p>
+          </div>
+          <div class="hour-block" style="border:2px solid var(--secondary);">
+            <h4>🚨 الحالات الطارئة</h4>
+            <p>على مدار الساعة</p>
+          </div>
+          <div class="hour-block">
+            <h4>💬 واتساب</h4>
+            <p>متاح دائماً</p>
+          </div>
+        </div>
+
+        <a href="tel:+963938626949" class="btn btn-primary" style="font-size:1.1rem;">
+          📞 اتصل بنا الآن
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">الأسئلة الشائعة</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>كيف أطلب معالجاً فيزيائياً؟</span>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            اضغط على "اطلب معالجاً" في القائمة، أدخل بياناتك وحالتك الطبية، وسيتواصل معك الفريق خلال 24 ساعة.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>كيف أسجّل كمعالج فيزيائي؟</span>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            اضغط على "سجّل كمعالج" وأدخل بياناتك وتخصصاتك، وسيراجع الفريق طلبك ويتواصل معك.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>ما محافظات الخدمة المتاحة؟</span>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            الخدمة متاحة في جميع المحافظات السورية الـ 14، مع التوسع المستمر في تغطية المناطق.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>كم تكلفة الجلسة؟</span>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            التكلفة تختلف حسب نوع الحالة والمنطقة. ستحدد التكلفة بعد تقييم الحالة من قبل المعالج.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>هل المعالجون معتمدون؟</span>
+            <span class="faq-toggle">▼</span>
+          </div>
+          <div class="faq-answer">
+            نعم، جميع المعالجين في منصتنا يخضعون لعملية تحقق ومراجعة قبل الانضمام.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>خطوة وشفاء</h4>
+          <p style="color:#9ca3af;font-size:0.95rem;">منصة العلاج الطبيعي المنزلي في سوريا.</p>
+        </div>
+        <div class="footer-section">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="request.html">اطلب معالجاً</a></li>
+            <li><a href="register.html">سجّل كمعالج</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/963938626949" target="_blank">📱 واتساب</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 خطوة وشفاء — جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بروفايل المعالج — خطوة وشفاء</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏥</div>
+        <span>خطوة وشفاء</span>
+      </a>
+      <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="request.html">اطلب معالجاً</a></li>
+        <li><a href="register.html">سجّل كمعالج</a></li>
+        <li><a href="support.html">الدعم الفني</a></li>
+        <li><a href="admin-login.html">لوحة الإدارة</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Profile Header -->
+  <section class="profile-header">
+    <div class="container">
+      <div class="profile-avatar-large">👨‍⚕️</div>
+      <h1 id="t-name">---</h1>
+      <p>معالج فيزيائي معتمد</p>
+      <div style="margin-top:15px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,0.2);padding:6px 16px;border-radius:20px;">⭐ <span id="t-rating">0</span>/5</span>
+        <span style="background:rgba(255,255,255,0.2);padding:6px 16px;border-radius:20px;">👥 <span id="t-patientsCount">0</span> مريض</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile Grid -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="profile-grid">
+
+        <!-- Sidebar -->
+        <aside class="profile-sidebar">
+          <ul class="profile-menu">
+            <li><a href="#info" class="active" onclick="switchTab(this, 'tab-t-info')"><span class="icon">👨‍⚕️</span> معلوماتي</a></li>
+            <li><a href="#appointments" onclick="switchTab(this, 'tab-t-appointments')"><span class="icon">📅</span> مواعيدي</a></li>
+            <li><a href="#plans" onclick="switchTab(this, 'tab-t-plans')"><span class="icon">📋</span> خطط العلاج</a></li>
+            <li><a href="therapist-plan-creator.html"><span class="icon">✏️</span> إنشاء خطة علاجية</a></li>
+            <li><a href="support.html"><span class="icon">💬</span> الدعم الفني</a></li>
+            <li><a href="index.html"><span class="icon">🚪</span> تسجيل الخروج</a></li>
+          </ul>
+        </aside>
+
+        <!-- Content -->
+        <div class="profile-content">
+
+          <!-- Tab: Info -->
+          <div id="tab-t-info" class="tab-content">
+            <h2 style="margin-bottom:25px;color:var(--primary-dark);">معلوماتي الشخصية</h2>
+            <div class="info-row"><span class="info-label">الاسم الكامل</span><span class="info-value" id="t-name-info">---</span></div>
+            <div class="info-row"><span class="info-label">رقم الهاتف</span><span class="info-value" id="t-phone">---</span></div>
+            <div class="info-row"><span class="info-label">المحافظة</span><span class="info-value" id="t-province">---</span></div>
+            <div class="info-row"><span class="info-label">المنطقة</span><span class="info-value" id="t-area">---</span></div>
+            <div class="info-row"><span class="info-label">التخصص</span><span class="info-value" id="t-specialty">---</span></div>
+            <div class="info-row"><span class="info-label">سنوات الخبرة</span><span class="info-value" id="t-experience">---</span></div>
+            <div class="info-row"><span class="info-label">الشهادات</span><span class="info-value" id="t-certificates">---</span></div>
+            <div class="info-row"><span class="info-label">زيارات منزلية</span><span class="info-value" id="t-homeVisits">---</span></div>
+            <div class="info-row"><span class="info-label">تاريخ التسجيل</span><span class="info-value" id="t-registeredDate">---</span></div>
+
+            <div style="margin-top:30px;">
+              <h3 style="margin-bottom:15px;">التقييم</h3>
+              <div style="display:flex;align-items:center;gap:15px;">
+                <span style="font-size:2.5rem;font-weight:800;color:var(--primary);" id="t-rating-big">0</span>
+                <div>
+                  <div style="font-size:1.5rem;color:var(--secondary);">⭐⭐⭐⭐⭐</div>
+                  <p style="color:var(--text-light);font-size:0.9rem;">بناءً على تقييم <span id="t-patientsCount-rating">0</span> مريض</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Appointments -->
+          <div id="tab-t-appointments" class="tab-content" style="display:none;">
+            <h2 style="margin-bottom:25px;color:var(--primary-dark);">جدول المواعيد</h2>
+
+            <div class="day-selector">
+              <button class="day-btn active" onclick="selectDay(this)">السبت</button>
+              <button class="day-btn" onclick="selectDay(this)">الأحد</button>
+              <button class="day-btn" onclick="selectDay(this)">الإثنين</button>
+              <button class="day-btn" onclick="selectDay(this)">الثلاثاء</button>
+              <button class="day-btn" onclick="selectDay(this)">الأربعاء</button>
+              <button class="day-btn" onclick="selectDay(this)">الخميس</button>
+            </div>
+
+            <table class="appointments-table" id="therapist-appointments">
+              <thead>
+                <tr><th>التاريخ</th><th>الوقت</th><th>المريض</th><th>نوع الجلسة</th><th>الحالة</th><th>إجراء</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+
+            <div style="margin-top:25px;text-align:center;">
+              <button class="btn btn-primary" onclick="openModal('add-appointment-modal')">➕ إضافة موعد</button>
+            </div>
+          </div>
+
+          <!-- Tab: Treatment Plans -->
+          <div id="tab-t-plans" class="tab-content" style="display:none;">
+            <h2 style="margin-bottom:25px;color:var(--primary-dark);">خطط العلاج النشطة</h2>
+            <div id="therapist-plans-list"></div>
+            <div style="margin-top:25px;text-align:center;">
+              <a href="therapist-plan-creator.html" class="btn btn-primary">✏️ إنشاء خطة علاجية جديدة</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add Appointment Modal -->
+  <div class="modal-overlay" id="add-appointment-modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('add-appointment-modal')">×</button>
+      <h3>➕ إضافة موعد جديد</h3>
+      <form onsubmit="event.preventDefault(); showToast('تم إضافة الموعد (عرضي)', 'success'); closeModal('add-appointment-modal');">
+        <div class="form-group">
+          <label>اسم المريض</label>
+          <input type="text" placeholder="اسم المريض" required>
+        </div>
+        <div class="form-group">
+          <label>التاريخ</label>
+          <input type="date" required>
+        </div>
+        <div class="form-group">
+          <label>الوقت</label>
+          <input type="time" required>
+        </div>
+        <div class="form-group">
+          <label>نوع الجلسة</label>
+          <select>
+            <option>جلسة أولى</option>
+            <option>جلسة علاجية</option>
+            <option>متابعة</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">حفظ الموعد</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 خطوة وشفاء — جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function switchTab(link, tabId) {
+      document.querySelectorAll('.profile-menu a').forEach(a => a.classList.remove('active'));
+      link.classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+    }
+  </script>
+</body>
+</html>

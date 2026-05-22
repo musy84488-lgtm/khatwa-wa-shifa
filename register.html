@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سجّل كمعالج — خطوة وشفاء</title>
+  <meta name="description" content="انضم إلى شبكة معالجينا المعتمدين في سوريا">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏥</div>
+        <span>خطوة وشفاء</span>
+      </a>
+      <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="request.html">اطلب معالجاً</a></li>
+        <li><a href="register.html">سجّل كمعالج</a></li>
+        <li><a href="support.html">الدعم الفني</a></li>
+        <li><a href="admin-login.html">لوحة الإدارة</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="hero" style="padding: 50px 0 40px;">
+    <div class="container">
+      <h1>سجّل كمعالج فيزيائي</h1>
+      <p>انضم إلى شبكة معالجينا المعتمدين وقدّم خدماتك للمرضى في منطقتك</p>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="form-container">
+        <div class="form-note">
+          ⚠️ سيتم مراجعة طلبك من قبل الإدارة قبل تفعيل حسابك. تأكد من صحة جميع البيانات.
+        </div>
+
+        <form action="https://formspree.io/f/xnqevwqb" method="POST" onsubmit="return handleFormSubmit(event, 'register-form')">
+          <input type="hidden" name="_subject" value="تسجيل معالج جديد - خطوة وشفاء">
+
+          <div class="form-group">
+            <label>الاسم الكامل <span class="required">*</span></label>
+            <input type="text" name="full_name" required placeholder="الاسم الثلاثي">
+          </div>
+
+          <div class="form-group">
+            <label>رقم الهاتف <span class="required">*</span></label>
+            <input type="tel" name="phone" required placeholder="مثال: 0938626949">
+          </div>
+
+          <div class="form-group">
+            <label>المحافظة <span class="required">*</span></label>
+            <select name="province" required>
+              <option value="">اختر المحافظة</option>
+              <option value="دمشق">دمشق</option>
+              <option value="ريف دمشق">ريف دمشق</option>
+              <option value="حلب">حلب</option>
+              <option value="حمص">حمص</option>
+              <option value="حماة">حماة</option>
+              <option value="اللاذقية">اللاذقية</option>
+              <option value="طرطوس">طرطوس</option>
+              <option value="دير الزور">دير الزور</option>
+              <option value="الرقة">الرقة</option>
+              <option value="الحسكة">الحسكة</option>
+              <option value="إدلب">إدلب</option>
+              <option value="درعا">درعا</option>
+              <option value="السويداء">السويداء</option>
+              <option value="القنيطرة">القنيطرة</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>المنطقة / الحي <span class="required">*</span></label>
+            <input type="text" name="area" required placeholder="المنطقة التي تعمل فيها">
+          </div>
+
+          <div class="form-group">
+            <label>التخصص <span class="required">*</span></label>
+            <select name="specialty" required>
+              <option value="">اختر التخصص الرئيسي</option>
+              <option value="عظام وعمود فقري">عظام وعمود فقري</option>
+              <option value="أعصاب وشلل">أعصاب وشلل</option>
+              <option value="تأهيل بعد الجراحة">تأهيل بعد الجراحة</option>
+              <option value="أمراض الروماتيزم">أمراض الروماتيزم</option>
+              <option value="تأهيل أطفال">تأهيل أطفال</option>
+              <option value="إعادة تأهيل رياضي">إعادة تأهيل رياضي</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>سنوات الخبرة</label>
+            <input type="number" name="experience" min="0" max="50" placeholder="عدد سنوات الخبرة">
+          </div>
+
+          <div class="form-group">
+            <label>الشهادات والمؤهلات</label>
+            <textarea name="certificates" placeholder="اذكر شهاداتك وخبراتك العملية..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <div class="checkbox-group">
+              <input type="checkbox" name="home_visits" id="home_visits" value="yes">
+              <label for="home_visits">أوفّر خدمة الزيارات المنزلية</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <textarea name="notes" placeholder="أي معلومات إضافية ترغب بمشاركتها..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1.1rem;">
+            📤 إرسال الطلب
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>خطوة وشفاء</h4>
+          <p style="color:#9ca3af;font-size:0.95rem;">منصة العلاج الطبيعي المنزلي في سوريا.</p>
+        </div>
+        <div class="footer-section">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="request.html">اطلب معالجاً</a></li>
+            <li><a href="support.html">الدعم الفني</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/963938626949" target="_blank">📱 واتساب</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 خطوة وشفاء — جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الإدارة — خطوة وشفاء</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+  <style>
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    .admin-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .admin-card:hover {
+      transform: translateY(-5px);
+    }
+    .admin-card .icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+    .admin-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    .admin-card p {
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 25px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .stat-box .number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-box .label {
+      color: var(--text-light);
+      margin-top: 5px;
+    }
+    .founders-section {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-top: 30px;
+    }
+    .founder-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      margin-bottom: 15px;
+      border: 1px solid var(--border);
+    }
+    .founder-avatar {
+      width: 70px; height: 70px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .founder-info h4 {
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .founder-info p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+    .founder-info a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .security-section {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-radius: var(--radius);
+      padding: 25px;
+      margin-top: 25px;
+      border-right: 4px solid var(--secondary);
+    }
+    .security-section h3 {
+      color: #92400e;
+      margin-bottom: 15px;
+    }
+    .password-change-form {
+      display: grid;
+      gap: 15px;
+      max-width: 500px;
+    }
+    .logout-btn {
+      background: #dc2626;
+      color: white;
+      padding: 10px 24px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .logout-btn:hover {
+      background: #991b1b;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏥</div>
+        <span>خطوة وشفاء</span>
+      </a>
+      <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="request.html">اطلب معالجاً</a></li>
+        <li><a href="register.html">سجّل كمعالج</a></li>
+        <li><a href="support.html">الدعم الفني</a></li>
+        <li><a href="admin-dashboard.html" class="active">لوحة الإدارة</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="hero" style="padding: 40px 0 30px;">
+    <div class="container">
+      <h1>⚙️ لوحة الإدارة</h1>
+      <p>إدارة المنصة ومتابعة الطلبات والمعالجين</p>
+      <button class="logout-btn" onclick="adminLogout()" style="margin-top:15px;">🚪 تسجيل الخروج</button>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">إحصائيات سريعة</h2>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="number" id="stat-requests">24</div>
+          <div class="label">طلبات جديدة</div>
+        </div>
+        <div class="stat-box">
+          <div class="number" id="stat-therapists">18</div>
+          <div class="label">معالجين مسجلين</div>
+        </div>
+        <div class="stat-box">
+          <div class="number" id="stat-provinces">14</div>
+          <div class="label">محافظة مغطاة</div>
+        </div>
+        <div class="stat-box">
+          <div class="number" id="stat-specialties">6</div>
+          <div class="label">تخصصات</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Actions -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">أدوات الإدارة</h2>
+      <div class="admin-grid">
+        <div class="admin-card">
+          <div class="icon">📋</div>
+          <h3>طلبات المرضى</h3>
+          <p>عرض وإدارة طلبات العلاج الواردة من المرضى</p>
+          <a href="https://formspree.io/forms/xnqevwqb/submissions" target="_blank" class="btn btn-primary">عرض الطلبات</a>
+        </div>
+        <div class="admin-card">
+          <div class="icon">👨‍⚕️</div>
+          <h3>المعالجون</h3>
+          <p>إدارة شبكة المعالجين المسجلين في المنصة</p>
+          <button class="btn btn-outline" onclick="showToast('قريباً — قاعدة بيانات المعالجين', 'success')">إدارة المعالجين</button>
+        </div>
+        <div class="admin-card">
+          <div class="icon">📊</div>
+          <h3>التقارير</h3>
+          <p>تقارير شهرية عن الأداء والطلبات والمحافظات</p>
+          <button class="btn btn-outline" onclick="showToast('قريباً — نظام التقارير', 'success')">عرض التقارير</button>
+        </div>
+        <div class="admin-card">
+          <div class="icon">⚙️</div>
+          <h3>إعدادات المنصة</h3>
+          <p>تعديل إعدادات المنصة والمحتوى والتواصل</p>
+          <button class="btn btn-outline" onclick="showToast('قريباً — الإعدادات', 'success')">الإعدادات</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founders Section -->
+  <section class="section">
+    <div class="container">
+      <div class="founders-section">
+        <h2 style="text-align:center;color:var(--primary-dark);margin-bottom:25px;">👥 مؤسسو المنصة</h2>
+
+        <div class="founder-card">
+          <div class="founder-avatar">👨‍⚕️</div>
+          <div class="founder-info">
+            <h4>المعالج الفيزيائي محمد الحسين</h4>
+            <p>مؤسس المنصة ومديرها — خبير في العلاج الطبيعي والتأهيل</p>
+            <p>📱 <a href="https://wa.me/963938626949" target="_blank">0938 626 949 واتساب</a></p>
+          </div>
+        </div>
+
+        <div class="founder-card">
+          <div class="founder-avatar">👨‍💻</div>
+          <div class="founder-info">
+            <h4>المهندس محمد الرفاعي</h4>
+            <p>مؤسس مشارك — المسؤول التقني والتطوير</p>
+            <p>📱 <a href="https://wa.me/963967768408" target="_blank">0967 768 408 واتساب</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security Section -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="security-section">
+        <h3>🔐 الأمان وكلمة المرور</h3>
+        <p style="color:#92400e;margin-bottom:20px;">يمكنك تغيير كلمة مرور لوحة الإدارة هنا. في حال نسيتها، تواصل مع المشرف عبر واتساب.</p>
+
+        <div class="password-change-form">
+          <div class="form-group">
+            <label>كلمة المرور الحالية</label>
+            <input type="password" id="current-pass" placeholder="أدخل كلمة المرور الحالية">
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور الجديدة</label>
+            <input type="password" id="new-pass" placeholder="أدخل كلمة المرور الجديدة">
+          </div>
+          <div class="form-group">
+            <label>تأكيد كلمة المرور الجديدة</label>
+            <input type="password" id="confirm-pass" placeholder="أعد إدخال كلمة المرور الجديدة">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="changePassword()">🔐 تغيير كلمة المرور</button>
+        </div>
+
+        <div style="margin-top:25px;padding-top:20px;border-top:1px solid rgba(146,64,14,0.2);">
+          <p style="color:#92400e;font-weight:600;">🔑 نسيت كلمة المرور؟</p>
+          <p style="color:#92400e;font-size:0.95rem;margin:10px 0;">تواصل مع المشرف عبر واتساب لاسترجاعها:</p>
+          <a href="https://wa.me/963938626949?text=مرحباً،%20أحتاج%20مساعدة%20في%20استرجاع%20كلمة%20مرور%20لوحة%20الإدارة" 
+             target="_blank" class="btn btn-whatsapp" style="margin-top:10px;">
+            📱 تواصل مع المشرف: 0938 626 949
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>خطوة وشفاء</h4>
+          <p style="color:#9ca3af;font-size:0.95rem;">منصة العلاج الطبيعي المنزلي في سوريا.</p>
+        </div>
+        <div class="footer-section">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="request.html">اطلب معالجاً</a></li>
+            <li><a href="register.html">سجّل كمعالج</a></li>
+            <li><a href="support.html">الدعم الفني</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/963938626949" target="_blank">📱 واتساب: محمد الحسين</a></li>
+            <li><a href="https://wa.me/963967768408" target="_blank">📱 واتساب: محمد الرفاعي</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 خطوة وشفاء — جميع الحقوق محفوظة | سوريا — خدمة على مدار الساعة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Check admin login
+    document.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('adminLoggedIn') !== 'true') {
+        window.location.href = 'admin-login.html';
+      }
+    });
+
+    function adminLogout() {
+      localStorage.removeItem('adminLoggedIn');
+      localStorage.removeItem('adminLoginTime');
+      showToast('تم تسجيل الخروج', 'success');
+      setTimeout(() => {
+        window.location.href = 'admin-login.html';
+      }, 1000);
+    }
+
+    function changePassword() {
+      const current = document.getElementById('current-pass').value;
+      const newPass = document.getElementById('new-pass').value;
+      const confirm = document.getElementById('confirm-pass').value;
+
+      // Current password check (in real app, server-side)
+      if (current !== 'Musymusssy101' && current !== localStorage.getItem('adminPassword')) {
+        showToast('❌ كلمة المرور الحالية غير صحيحة', 'error');
+        return;
+      }
+
+      if (newPass.length < 6) {
+        showToast('❌ كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل', 'error');
+        return;
+      }
+
+      if (newPass !== confirm) {
+        showToast('❌ كلمتا المرور الجديدتان غير متطابقتين', 'error');
+        return;
+      }
+
+      // Save new password (demo only - in real app, server-side)
+      localStorage.setItem('adminPassword', newPass);
+      showToast('✅ تم تغيير كلمة المرور بنجاح!', 'success');
+
+      document.getElementById('current-pass').value = '';
+      document.getElementById('new-pass').value = '';
+      document.getElementById('confirm-pass').value = '';
+    }
+  </script>
+</body>
+</html>
